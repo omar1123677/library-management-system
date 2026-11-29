@@ -1,0 +1,64 @@
+// Library Management System — Clean DBML for dbdiagram.io
+
+Table Authors {
+  author_id int [pk]
+  author_name varchar(100)
+  email varchar(100)
+  country varchar(50)
+}
+
+Table Categories {
+  category_id int [pk]
+  category_name varchar(100)
+  description varchar(255)
+}
+
+Table Publishers {
+  publisher_id int [pk]
+  publisher_name varchar(100)
+  country varchar(50)
+  email varchar(100)
+}
+
+Table Books {
+  book_id int [pk]
+  title varchar(150)
+  price decimal(10,2)
+  quantity int
+  rating decimal(3,2)
+  author_id int [ref: > Authors.author_id]
+  category_id int [ref: > Categories.category_id]
+  publisher_id int [ref: > Publishers.publisher_id]
+}
+
+Table Members {
+  member_id int [pk]
+  member_name varchar(100)
+  phone varchar(20)
+  address varchar(255)
+  join_date date
+}
+
+Table Librarians {
+  librarian_id int [pk]
+  librarian_name varchar(100)
+  shift_time varchar(50)
+  salary decimal(10,2)
+}
+
+Table Borrowing {
+  borrowing_id int [pk]
+  borrowing_date date
+  return_date date
+  member_id int [ref: > Members.member_id]
+  book_id int [ref: > Books.book_id]
+  librarian_id int [ref: > Librarians.librarian_id]
+}
+
+Table Reservations {
+  reservation_id int [pk]
+  reservation_date date
+  status varchar(50)
+  book_id int [ref: > Books.book_id]
+  member_id int [ref: > Members.member_id]
+}
